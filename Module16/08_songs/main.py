@@ -10,4 +10,15 @@ violator_songs = [
     ['Clean', 5.83]
 ]
 
-# TODO здесь писать код
+my_time_songs = 0
+music_count = int(input('Сколько песен выбрать? '))
+for replay in range(music_count):
+    print('Название', replay + 1,'-й песни:', end=' ')
+    music = input()
+
+    for songs_list in violator_songs:
+
+        if music == songs_list[0]:
+            my_time_songs += songs_list[1]
+
+print('Общее время звучания песен:', my_time_songs, 'минуты')
