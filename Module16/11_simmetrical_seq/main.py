@@ -1,1 +1,28 @@
-# TODO здесь писать код
+def inversia(nums):
+    for one in range(len(nums)):
+        for two in range(one, len(nums)):
+            nums[two], nums[one] = nums[one], nums[two]
+    return nums
+
+
+nums = [1, 2, 3, 4, 4]
+nums_original = []
+nums_original.extend(nums)
+sequence = []
+count = len(nums)
+score = 0
+print('Последовательность:', nums)
+for num in nums_original:
+    nums = []
+    nums.extend(nums_original)
+    inversia(nums)
+
+    if nums_original != nums:
+        nums_original.insert(count, num)
+        sequence.insert(0, num)
+        score += 1
+    else:
+        break
+
+print('Нужно приписать чисел:', score)
+print('Сами числа:', sequence)
