@@ -8,8 +8,10 @@ def inversia(nums):
 nums = [1, 2, 3, 4, 4]
 nums_original = []
 nums_original.extend(nums)
+sequence = []
 count = len(nums)
-
+score = 0
+print('Последовательность:', nums)
 for num in nums_original:
     nums = []
     nums.extend(nums_original)
@@ -17,8 +19,10 @@ for num in nums_original:
 
     if nums_original != nums:
         nums_original.insert(count, num)
+        sequence.insert(0, num)
+        score += 1
     else:
         break
 
-
-print(nums_original)
+print('Нужно приписать чисел:', score)
+print('Сами числа:', sequence)
