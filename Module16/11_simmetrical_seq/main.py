@@ -15,9 +15,8 @@ print('Последовательность:', nums)
 for num in nums_original:
     nums = []
     nums.extend(nums_original)
-    inversia(nums)
 
-    if nums_original != nums:
+    if nums_original != inversia(nums):
         nums_original.insert(count, num)
         sequence.insert(0, num)
         score += 1

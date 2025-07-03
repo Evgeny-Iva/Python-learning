@@ -17,7 +17,6 @@ for replay in range(music_count):
     music = input()
 
     for songs_list in violator_songs:
-
         if music == songs_list[0]:
             my_time_songs += songs_list[1]
 
