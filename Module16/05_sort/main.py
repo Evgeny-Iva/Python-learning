@@ -6,8 +6,6 @@ def my_sorted(nums):
             nums[j + 1] = nums[j]
             j -= 1
         nums[j + 1] = key
-    return nums
-
 
 nums = [1, 4, -3, 0, 10]
 print(my_sorted(nums))
