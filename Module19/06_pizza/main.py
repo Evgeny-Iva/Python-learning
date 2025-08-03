@@ -22,10 +22,14 @@ def list_orders_pizza(number_orders):
     return list_orders
 
 
+def print_orders(list_name_orders):
+    for name_orders_pizza in list_name_orders:
+        print('{}:'.format(name_orders_pizza))
+        for orders_pizza in list_name_orders[name_orders_pizza]:
+            print('\t{}: {}'.format(orders_pizza, \
+                                    list_name_orders[name_orders_pizza][orders_pizza]))
+
+
 number_orders = int(input('Введите количество заказов '))
 list_name_orders = list_orders_pizza(number_orders)
-for name_orders_pizza in list_name_orders:
-    print('{}:'.format(name_orders_pizza))
-    for orders_pizza in list_name_orders[name_orders_pizza]:
-        print('\t{}: {}'.format(orders_pizza,\
-               list_name_orders[name_orders_pizza][orders_pizza]))
+print_orders(list_name_orders)

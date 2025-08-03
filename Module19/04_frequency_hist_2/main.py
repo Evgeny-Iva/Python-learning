@@ -18,7 +18,12 @@ def common_histogram(frequency):
             sorted_frequency[value].append(symbol)
     return sorted_frequency
 
+
+def print_histogram(dictionary_histogram):
+    for gram in dictionary_histogram:
+        print(gram, ':', dictionary_histogram[gram])
+
+
 text = input('Введите текст ')
 dictionary_histogram = common_histogram(histogram(text))
-for gram in dictionary_histogram:
-    print(gram, ':',dictionary_histogram[gram])
+print_histogram(dictionary_histogram)

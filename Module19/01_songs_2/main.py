@@ -27,11 +27,13 @@ def song_selection(numbers_songs, violator_songs):
     '''Функция получает количество песен и выводит название песен и длительность плейлиста'''
 
 
+def name_duration(songs_playlist):
+    for selected_song in songs_playlist:
+        print('Название', selected_song, ' длительность', songs_playlist[selected_song])
+
+
 numbers_songs = int(input('Введите количество песен '))
 songs_playlist, song_time = song_selection(numbers_songs, violator_songs)
-
 print('Список выбранных песен')
-for selected_song in songs_playlist:
-    print('Название', selected_song, ' длительность', songs_playlist[selected_song])
-
+name_duration(songs_playlist)
 print('Длительность выбранных песен', round(song_time, 2))
