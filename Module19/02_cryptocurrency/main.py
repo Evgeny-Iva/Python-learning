@@ -46,3 +46,20 @@ data = {
 
 
 # TODO здесь писать код
+data["ETH"].update({"total_diff": 100})
+data["tokens"][0]['fst_token_info']['name'] = "doge"
+
+
+total_out_sum = 0
+for token in data["tokens"]:
+    for key in token:
+        if key == "total_out":
+            total_out_sum += token[key]
+            del token[key]
+            break
+
+data["ETH"]["totalOut"] += total_out_sum
+
+
+data["tokens"][1]['sec_token_info']['total_price']\
+    = data["tokens"][1]['sec_token_info'].pop('price')
