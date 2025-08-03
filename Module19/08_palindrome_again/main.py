@@ -18,16 +18,10 @@ def sum_num(char_counts):
 
 
 def palidrom(word, odd_count):
-    if len(word) % 2 == 0:
-        if odd_count == 0:
-            print('Можно сделать палиндромом.')
-        else:
-            print('Нельзя сделать палиндромом.')
+    if odd_count == 0 or odd_count == 1:
+        print('Можно сделать палиндромом.')
     else:
-        if odd_count == 1:
-            print('Можно сделать палиндромом.')
-        else:
-            print('Нельзя сделать палиндромом.')
+        print('Нельзя сделать палиндромом.')
 
 
 word = input('Введите строку: ').lower()
