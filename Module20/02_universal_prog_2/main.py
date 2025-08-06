@@ -2,9 +2,7 @@
 def is_prime(text):
     text_split = dict()
     text_resul = []
-    text = text.replace(' ', '')
     for key, sim in enumerate(text):
-        key += 1
         text_split[key] = sim
         flag = True
         if key > 1:
@@ -19,5 +17,5 @@ def is_prime(text):
     return text_resul
 
 
-text = 'О Дивный Новый мир!'
+text = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 print(is_prime(text))
