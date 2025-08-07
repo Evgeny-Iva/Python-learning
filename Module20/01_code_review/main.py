@@ -20,25 +20,23 @@ students = {
 }
 
 
-def f(dict):
+def f(students):
     lst = []
+    id_age = []
     string = ''
-    for i in dict:
-        lst += (dict[i]['interests'])
-        string += dict[i]['surname']
-    cnt = 0
-    for s in string:
-        cnt += 1
-    return lst, cnt
+    for id, info in students.items():
+        my_tuple = id, info['age']
+        id_age.append(tuple(my_tuple))
+        lst += (info['interests'])
+        string += info['surname']
+    cnt = len(string)
+    lst = set(lst)
+    return lst, cnt, id_age
 
 
-pairs = []
-for i in students:
-    pairs += (i, students[i]['age'])
-
-
-my_lst = f(students)[0]
-l = f(students)[1]
-print(my_lst, l)
+my_lst, l, id_age = f(students)
+print(' Список пар «ID студента — возраст»:', id_age, '\n',
+      'Полный список интересов всех студентов:', my_lst, '\n',
+      'Общая длина всех фамилий студентов:', l)
 
 # TODO исправить код
