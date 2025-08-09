@@ -18,7 +18,7 @@ def hoare_partition(arr, low, high):
 
         arr[i], arr[j] = arr[j], arr[i]
 
-def quick_sort(arr, low, high):
+def quick_sort(arr, low, high): 
     if low < high:
         p = hoare_partition(arr, low, high)
         quick_sort(arr, low, p)
