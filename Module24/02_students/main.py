@@ -12,15 +12,6 @@ class Student:
         average = nums / scor
         return average
 
-    def my_sorted(self):
-        grades = self.grade[:]
-        n = len(grades)
-        for i in range(n):
-            for j in range(n - 1 - i):
-                if grades[j] < grades[j + 1]:
-                    grades[j], grades[j + 1] = grades[j + 1], grades[j]
-        return grades
-
 
 students = [
     Student('Ива', 'a1', [3, 3, 4, 5, 4]),
@@ -29,10 +20,8 @@ students = [
     Student('Петя', 'a2', [3, 3, 3, 4, 3]),
     Student('Вова', 'b1', [3, 4, 3, 4, 5])
 ]
-student = students[0]
-students_sorted = student.my_sorted()
 
-# students_sorted = sorted(students, key=lambda s: s.average_score())
+students_sorted = sorted(students, key=lambda s: s.average_score())
 
 for stud in students_sorted:
     print(f'{stud.fi}: {stud.average_score():.2f}')

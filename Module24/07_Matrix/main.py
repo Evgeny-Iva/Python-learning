@@ -1,4 +1,20 @@
 # TODO здесь писать код
+class Matrix:
+    def __init__(self, rows, cols):
+        self.rows = rows
+        self.cols = cols
+        self.data = [[0] * cols for _ in range(rows)]
+
+    def __str__(self):
+        return
+
+    def add(self, other):
+        result = Matrix(self.rows, self.cols)
+        for i in range(self.rows):
+            for j in range(self.cols):
+                result.data[i][j] = self.other[i][j]
+        return result
+
 
 
 
