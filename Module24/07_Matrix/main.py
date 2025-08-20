@@ -6,20 +6,39 @@ class Matrix:
         self.data = [[0] * cols for _ in range(rows)]
 
     def __str__(self):
-        return
+        return '\n'.join('\t'.join(str(cell) for cell in row) for row in self.data)
 
     def add(self, other):
         result = Matrix(self.rows, self.cols)
         for i in range(self.rows):
             for j in range(self.cols):
-                result.data[i][j] = self.other[i][j]
+                result.data[i][j] = self.data[i][j] + other.data[i][j]
         return result
 
+    def subtract(self, other):
+        result = Matrix(self.rows, self.cols)
+        for i in range(self.rows):
+            for j in range(self.cols):
+                result.data[i][j] = self.data[i][j] - other.data[i][j]
+        return result
 
+    def multiply(self, other):
+        result = Matrix(self.rows, other.cols)
+        for i in range(self.rows):
+            for j in range(other.cols):
+                s = 0
+                for k in range(self.cols):
+                    s += self.data[i][k] * other.data[k][j]
+                result.data[i][j] = s
+        return result
 
+    def transpose(self):
+        result = Matrix(self.cols, self.rows)
+        for i in range(self.rows):
+            for j in range(self.cols):
+                result.data[j][i] = self.data[i][j]
+        return result
 
-
-# Примеры работы с классом:
 
 # Создание экземпляров класса Matrix
 m1 = Matrix(2, 3)
