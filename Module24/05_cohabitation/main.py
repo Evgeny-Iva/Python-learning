@@ -80,23 +80,24 @@ def human_action(person: People, home: Home, action: Action):
     action.live_one_day()
 
 
-def game(home: Home, person: People, actions: Action):
-    while True:
-        if person.fullness <= 0:
-            print('Вы проиграли!')
-            return
-        elif home.day >= 365:
-            print('Вы прошли игру!')
-            return
-        else:
-            print()
-            print(human)
-            print(my_home)
-            human_action(human, my_home, actions)
+class House:
+    def game(home: Home, person: People, actions: Action):
+        while True:
+            if person.fullness <= 0:
+                print('Вы проиграли!')
+                return
+            elif home.day >= 365:
+                print('Вы прошли игру!')
+                return
+            else:
+                print()
+                print(human)
+                print(my_home)
+                human_action(human, my_home, actions)
 
 
 my_home = Home()
 human = People('Андрей')
 actions = Action(human, my_home)
 
-game(my_home, human, actions)
+House.game(my_home, human, actions)
