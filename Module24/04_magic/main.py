@@ -161,6 +161,28 @@ def magic(name):
     elif name == 'Энергия':
         return Energy()
 
+
+def spell_list(elements):
+    for e1, e2 in elements:
+        result = e1 + e2
+        if result:
+            print(f'{e1} + {e2} = {result}')
+        else:
+            print(f'{e1} + {e2} = None')
+
+
+def spell_cast(elements):
+    name1 = input('Введите элемент ')
+    name2 = input('Введите элемент ')
+    e1 = magic(name1)
+    e2 = magic(name2)
+    result = e1 + e2
+    if result:
+        print(f'{e1} + {e2} = {result}')
+    else:
+        print(f'{e1} + {e2} = None')
+
+
 elements = [
     (Water(), Air()),
     (Water(), Fire()),
@@ -173,19 +195,6 @@ elements = [
     (Energy(), Earth()),
 ]
 
-for e1, e2 in elements:
-    result = e1 + e2
-    if result:
-        print(f'{e1} + {e2} = {result}')
-    else:
-        print(f'{e1} + {e2} = None')
+spell_list(elements)
+spell_cast(elements)
 
-name1 = input('Введите элемент ')
-name2 = input('Введите элемент ')
-e1 = magic(name1)
-e2 = magic(name2)
-result = e1 + e2
-if result:
-    print(f'{e1} + {e2} = {result}')
-else:
-    print(f'{e1} + {e2} = None')
