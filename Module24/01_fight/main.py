@@ -11,19 +11,23 @@ class Unit:
         other.hp -= self.aa
         print(f"Атакующий наносит {self.aa} урона. У противника осталось {other.hp} HP.")
 
-unit_1 = Unit('1')
-unit_2 = Unit('2')
+    def duel(self, other):
+        unit_1 = self
+        unit_2 = other
+        x = random.randint(1, 2)
+        while unit_1.hp > 0 and unit_2.hp > 0:
+            if x == 1:
+                attacker = unit_1
+                defender = unit_2
+            else:
+                attacker = unit_2
+                defender = unit_1
 
-x = random.randint(1, 2)
-while unit_1.hp > 0 and unit_2.hp > 0:
-    if x == 1:
-        attacker = unit_1
-        defender = unit_2
-    else:
-        attacker = unit_2
-        defender = unit_1
+            attacker.attack(defender)
+            if defender.hp <= 0:
+                print(f'{defender.name} пал в бою. Побеждает {attacker.name}!')
+                break
 
-    attacker.attack(defender)
-    if defender.hp <= 0:
-        print(f'{defender.name} пал в бою. Побеждает {attacker.name}!')
-        break
+unit_1 = Unit('Евгений')
+unit_2 = Unit('Ара')
+unit_1.duel(unit_2)
