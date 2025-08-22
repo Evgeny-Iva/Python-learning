@@ -1,5 +1,19 @@
 # TODO здесь писать код
+class Shape:
+    def area(self):
+        
 
+
+class Circle:
+    pass
+
+
+class Rectangle:
+    pass
+
+
+class Triangle:
+    pass
 
 
 # Примеры работы с классом:
