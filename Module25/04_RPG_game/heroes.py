@@ -66,8 +66,38 @@ class Hero:
 
 class Healer(Hero):
     # Целитель:
+    def __init__(self, name, start_power):
+        super().__init__(name)
+        self.magic_power = self.start_power * 3
+
     # Атрибуты:
     # - магическая сила - равна значению НАЧАЛЬНОГО показателя силы умноженному на 3 (self.__power * 3)
+    def attack(self, target):
+        damage = self.get_power() / 2
+        target.take_damage(damage)
+
+    def take_damage(self, damage):
+        increased_damage = damage * 1.2
+        super().take_damage(increased_damage)
+
+    def heal(self, target):
+        target.set_hp(target.get_hp() + self.magic_power)
+
+    def make_a_move(self, friends, enemies):
+        super().make_a_move(friends, enemies)
+        ally_to_heal = None
+        threshold = self.max_hp * 0.5
+        for ally in friends:
+            if ally.is_alive() and ally.get_hp() < threshold:
+                ally_to_heal = ally
+                break
+        if ally_to_heal:
+            self.heal(ally_to_heal)
+        else:
+            for enemy in enemies:
+                if enemy.is_alive():
+                    self.attack(enemy)
+                    break
     # Методы:
     # - атака - может атаковать врага, но атакует только в половину силы self.__power
     # - получение урона - т.к. защита целителя слаба - он получает на 20% больше урона (1.2 * damage)
