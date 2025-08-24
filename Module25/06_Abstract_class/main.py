@@ -1,19 +1,37 @@
 # TODO здесь писать код
-class Shape:
+from abc import ABC, abstractmethod
+import math
+
+class Shape(ABC):
+    @abstractmethod
     def area(self):
-        
+        pass
 
 
-class Circle:
-    pass
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return math.pi * self.radius ** 2
 
 
-class Rectangle:
-    pass
+class Rectangle(Shape):
+    def __init__(self, width, thickness):
+        self.width = width
+        self.thickness = thickness
+
+    def area(self):
+        return self.width * self.thickness
 
 
-class Triangle:
-    pass
+class Triangle(Shape):
+    def __init__(self, base, thickness):
+        self.base = base
+        self.thickness = thickness
+
+    def area(self):
+        return 0.5 * self.base * self.thickness
 
 
 # Примеры работы с классом:
