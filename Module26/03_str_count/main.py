@@ -3,13 +3,13 @@ import os
 
 def search(parent_directory):
     lis_dir = os.listdir(parent_directory)
-    print(lis_dir)
     for name in lis_dir:
         path = os.path.join(parent_directory, name)
         flag = os.path.isfile(path)
         if flag:
             if path.endswith('.py'):
-                counting_lines(path)
+                count = counting_lines(path)
+                print(f'Название и количество: {name} - {count}')
         else:
             search(path)
 
@@ -17,9 +17,9 @@ def counting_lines(path):
     count = 0
     with open(path, 'r', encoding='utf-8') as file:
         for line in file:
-            if line != ' ':
+            if line != ' ' and '#' not in line:
                 count += 1
-        print(path, count)
+        return count
 
 
 
