@@ -3,10 +3,10 @@ import os
 
 
 def error_log_generator(input_file_path):
-    if 'ERROR: ' not in input_file_path:
-        yield
-    else:
-        return input_file_path
+    with open(input_file_path, 'r') as file:
+        for line in file:
+            if 'ERROR: ' in line:
+                yield line
 
 # При помощи модуля os (и функции join) сформируйте пути до файлов work_logs.txt и output.txt в папке data
 # (output.txt может не быть в папке data, но его нужно будет там создать, при помощи кода)
