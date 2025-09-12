@@ -1,4 +1,21 @@
 # TODO здесь писать код
+import time
+from typing import Callable
+import functools
+
+class LoggerDecorator:
+    def __init__(self,func: Callable) -> None:
+        functools.update_wrapper(self, func)
+        self.func = func
+
+    def __call__(self, *args, **kwargs) -> Callable:
+        print("Аргументы функции:", args, kwargs)
+        start = time.time()
+        result = self.func(*args, **kwargs)
+        end = time.time()
+        print('Время работы функции:', round(end - start, 3), 'секунд')
+        print('Результат:', result)
+        return result
 
 
 @LoggerDecorator
